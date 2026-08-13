@@ -1,5 +1,7 @@
+import "dotenv/config";
 import fastify from "fastify";
 import authRouter from "./routes/auth.router.js";
+import providerRouter from "./routes/providers.router.js";
 
 export const app = fastify({
     logger: true,
@@ -14,6 +16,11 @@ app.get("/health", async() => {
 app.register(authRouter, {
     prefix: "/auth"
 })
+
+app.register(providerRouter, {
+    prefix: "/providers"
+})
+
 
 const start = async() => {
     try {
